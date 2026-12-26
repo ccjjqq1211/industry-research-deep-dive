@@ -12,7 +12,7 @@
 
 **给需要"判决"而不是"资料汇编"的人：创业者、战略、分析师。**
 
-一个 SKILL.md · 8 册方法参考 · 17 个出图与排版函数 · 中文零乱码
+一个 SKILL.md · 10 册方法参考 · 17 个出图与排版函数 · 中文零乱码
 
 [30 秒看产出](#-30-秒看真实产出) · [它如何改变结论](#-它如何改变一个结论) · [快速上手](#-快速上手) · [安装到 Agent](#-安装到你的-agent) · [English](README.md)
 
@@ -212,7 +212,7 @@ cp -r industry-research-deep-dive .cursor/skills/    # Cursor
 
 ```
 industry-research-deep-dive/
-├── SKILL.md                      # 主方法论（1038 行）：三档路由、决策闸门、反幻觉规则
+├── SKILL.md                      # 主方法论（约 350 行）：三档路由、决策闸门、反幻觉规则；详细武器与自检清单按需加载
 ├── README.md                     # 本文件
 ├── CONTRIBUTING.md               # 贡献指南
 ├── LICENSE                       # MIT

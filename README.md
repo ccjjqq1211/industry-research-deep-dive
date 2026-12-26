@@ -12,7 +12,7 @@
 
 **For founders, strategists, and analysts who need a verdict — not a book report.**
 
-One SKILL.md · 8 reference manuals · 17 chart & Word helpers · Chinese-native, zero tofu
+One SKILL.md · 10 reference manuals · 17 chart & Word helpers · Chinese-native, zero tofu
 
 [See it work in 30s](#see-it-work-in-30-seconds) · [How it changes a verdict](#how-it-changes-a-verdict) · [Quick start](#-quick-start) · [Install into your Agent](#-install-into-your-agent) · [中文说明](README.zh.md)
 
@@ -266,7 +266,7 @@ Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Especially we
 
 ## 中文说明
 
-本项目提供完整中文文档：方法论主文件 [`SKILL.md`](SKILL.md)、8 册方法参考（`references/`）与中文 README（[`README.zh.md`](README.zh.md)）。图表与 Word 排版函数内置中文字体回退，在 Linux / macOS / Windows 上均不会出现方块乱码。
+本项目提供完整中文文档：方法论主文件 [`SKILL.md`](SKILL.md)、10 册方法参考（`references/`）与中文 README（[`README.zh.md`](README.zh.md)）。图表与 Word 排版函数内置中文字体回退，在 Linux / macOS / Windows 上均不会出现方块乱码。
 
 ```bash
 pip install -r scripts/requirements.txt
