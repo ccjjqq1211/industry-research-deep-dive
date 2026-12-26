@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Verify module imports
+        run: |
+          python -c "
+          import sys; sys.path.insert(0, 'scripts')
+          import generate_report_template as R
+          fns = ['chart_market_size','chart_market_share','chart_five_forces',
+                 'chart_value_chain','chart_stacked_trend','chart_price_trend',
+                 'chart_cost_decline','chart_bcg_matrix','add_heading','add_para',
+                 'add_bullet','add_table','add_chart','add_source','set_cell_bg',
+                 'configure_palette','validate_docx']
+          missing = [f for f in fns if not hasattr(R, f)]
+          assert not missing, f'Missing functions: {missing}'
+          print(f'OK: {len(fns)} public functions present')
+          "
+
+      - name: Regenerate sample charts
+        run: python scripts/generate_report_template.py
+
+      - name: Run end-to-end demo
+        run: python examples/end_to_end_demo.py
+
+      - name: Verify outputs
+        run: |
+          test -f examples/示例报告_新能源汽车.docx
+          ls examples/fig*.png | wc -l | grep -q 8
+          echo "All outputs verified"

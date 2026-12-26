@@ -25,6 +25,10 @@
 | **X / Twitter** | ★★★ | 配 GIF 或封面图，一句话 + 链接 |
 | **Hacker News** | ★★★ | Show HN，英文标题，需英文介绍 |
 | **Product Hunt** | ★★ | 偏终端产品，Skill 类目效果一般 |
+| **Reddit** | ★★★★ | r/ClaudeAI、r/LLMDevs 等；读版规，别硬广 |
+| **daily.dev** | ★★★★ | 技术资讯聚合，被收录后持续带流量 |
+
+> 英文渠道现在可以发了——仓库已有英文 README（`README.md`），中文版在 `README.zh.md`。有研究对 552 个中国开源项目做过对照：**有英文 README 的平均 1197 星，没有的 471 星**，差异统计显著。这是目前性价比最高的一步。
 
 **发布文**：`docs/launch-post.md`（约 1800 字，可直接用，按平台微调开头）。
 
