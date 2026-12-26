@@ -1,54 +1,85 @@
+<div align="center">
+
 # Industry Research Deep Dive
 
-**决策导向的行业调研方法论 + 报告骨架 + 图表 / Word 排版工具库**
+**决策导向的行业调研 Skill：从"行业是什么样"到"我该不该进、怎么进、何时止损"**
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](#-license)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](#-contributing)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-6B46C1?logo=anthropic)](https://agentskills.io/specification)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
-> 做行业调研最容易掉进三个坑：写成一堆正确的废话、凭印象编数字、堆砌 PESTEL / SWOT 却不给结论。本项目把调研拉回到一个决策问题——**能不能进、走哪条路径、投多少、什么条件下止损**，并配套可直接调用的出图与报告排版函数。
+**一个 SKILL.md · 8 册方法参考 · 17 个出图与排版函数 · 中文零乱码**
 
-> **能力边界**：本仓库是方法论与工具库，不内置联网检索、不自动取数、不一键生成终稿；市场规模、份额、政策等事实须由使用方先检索核实后填入。
+[快速上手](#-快速上手) · [示例图表](#-示例图表) · [安装到 Agent](#-安装到你的-agent) · [English](#-english)
 
-## ✨ 核心特性
+</div>
 
-- **决策导向三档输出**：概览扫描版（快速摸底）、深度决策版（市场口径、路径打分、单位经济、路线图与止损信号）、紧凑可行性版（小团队进入决策，直给做什么 / 不做什么）。
-- **8 类内置图表**：规模双轴、份额环形、五力雷达、产业链利润池、堆叠趋势、价格多序列、成本半对数、BCG 气泡。
-- **Word 报告骨架与排版**：分级标题、表头跨页重复、行不拆分、图题与来源行、成稿质量闸门。
-- **反幻觉纪律**：信源三层过滤、`[待核]` 标记、引用四要素、软文指纹，避免用模糊词包装未核实数据。
-- **输入即校验**：长度不等、空序列、NaN、五力越界、成本非正、BCG 越界、表格列数不齐、图片超宽等均给出中文提示或拦截。
-- **配色可配置**，中文字体自动回退；行业无关，半导体 / AI / 新能源 / 医药 / 消费 / 文旅 / 制造 / 服务均可套用。
+---
 
-## 📊 示例图表
+## 为什么需要它
 
-| 市场规模与增速 | 份额结构 | 五力雷达 | 产业链利润池 |
-| :---: | :---: | :---: | :---: |
-| ![](scripts/skill_examples/example_1_market_size.png) | ![](scripts/skill_examples/example_2_market_share.png) | ![](scripts/skill_examples/example_3_five_forces.png) | ![](scripts/skill_examples/example_4_value_chain.png) |
+让 AI 做行业调研，最常见的三种翻车：
 
-| 堆叠趋势 | 价格走势 | 成本下降曲线 | BCG 定位 |
-| :---: | :---: | :---: | :---: |
-| ![](scripts/skill_examples/example_5_stacked_trend.png) | ![](scripts/skill_examples/example_6_price_trend.png) | ![](scripts/skill_examples/example_7_cost_decline.png) | ![](scripts/skill_examples/example_8_bcg.png) |
+| 翻车现场 | 表现 |
+|---|---|
+| **正确的废话** | PESTEL、SWOT、五力样样齐全，读完仍不知道该不该做 |
+| **凭印象编数** | "市场规模约数千亿"——没有机构、没有年份、没有口径 |
+| **只给分析不给判决** | 结论停在"机遇与挑战并存"，没有路径、没有止损线 |
 
-## 🎯 适用场景
+本 Skill 把调研收敛成一个可执行判断：**GO / CONDITIONAL GO / NO-GO**，并强制每个数字可追溯、每条结论带条件、每个项目带止损信号。
 
-- 创业方向 / 业务线可行性判断：值不值得做、能不能进；
-- 赛道筛选与进入路径选择：多条候选路径打分排序；
-- 产业链、竞品与供需格局摸底；
-- 单位经济测算、12 周路线图与止损线（Kill Criteria）设定；
-- 结论必须落到"做什么、不做什么、何时收手"的决策型报告。
+> **能力边界（请先读）**：本仓库是**方法论 + 报告骨架 + 图表/排版工具库**，不是一键出稿的调研机器人。它不内置联网检索、不自动取数；市场规模、份额、政策等事实须由使用方（或宿主 Agent 的检索工具）先核实后填入。脚本负责框架、出图与 Word 排版。
 
-## 🚀 快速上手
+## 核心能力
+
+- **三档输出，按需投入**：概览扫描版（快速摸底）→ 深度决策版（TAM/SAM/SOM、路径六维打分、单位经济、12 周路线图）→ 紧凑可行性版（直给做什么/不做什么）。
+- **证据闸门**：GO 必须有付费验证（L3+）；数据仅是"待提供/假设"时最高只能 CONDITIONAL GO。
+- **反幻觉纪律**：信源三层过滤（P0 官方 / P1 媒体 / P2 口述）、`[待核]` 标记、引用四要素（机构+文件+时间+定位）、软文指纹识别。
+- **可直接复算的财务**：单位经济、三情景敏感性、Kill Criteria 相对 baseline 设定。
+- **8 类图表 + Word 排版**：勃艮第红学术配色，中文自动回退字体，Linux/macOS/Windows 均不出方块。
+- **机器质量闸门**：`validate_docx` 在交付前拦截表头空值、列数不齐、图片超宽、标题越界等问题，全部中文报错。
+
+## 示例图表
+
+<table>
+<tr>
+<td width="25%" align="center"><b>市场规模与增速</b><br><img src="scripts/skill_examples/example_1_market_size.png" alt="市场规模"></td>
+<td width="25%" align="center"><b>份额结构</b><br><img src="scripts/skill_examples/example_2_market_share.png" alt="份额"></td>
+<td width="25%" align="center"><b>五力雷达</b><br><img src="scripts/skill_examples/example_3_five_forces.png" alt="五力"></td>
+<td width="25%" align="center"><b>产业链利润池</b><br><img src="scripts/skill_examples/example_4_value_chain.png" alt="产业链"></td>
+</tr>
+<tr>
+<td width="25%" align="center"><b>堆叠趋势</b><br><img src="scripts/skill_examples/example_5_stacked_trend.png" alt="堆叠"></td>
+<td width="25%" align="center"><b>价格多序列</b><br><img src="scripts/skill_examples/example_6_price_trend.png" alt="价格"></td>
+<td width="25%" align="center"><b>成本半对数</b><br><img src="scripts/skill_examples/example_7_cost_decline.png" alt="成本"></td>
+<td width="25%" align="center"><b>BCG 定位</b><br><img src="scripts/skill_examples/example_8_bcg.png" alt="BCG"></td>
+</tr>
+</table>
+
+## 快速上手
 
 ```bash
+git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
+cd industry-research-deep-dive
 pip install -r scripts/requirements.txt
 ```
+
+**生成全部 8 张示例图**（用于核对环境与字体）：
+
+```bash
+python scripts/generate_report_template.py
+# 输出到 scripts/skill_examples/
+```
+
+**在自己的脚本里调用**：
 
 ```python
 import sys
 sys.path.insert(0, "scripts")
 import generate_report_template as R
 
-# 1) 出一张市场规模图（growth 传百分数数值：20% 写 20.0）
+# 1) 市场规模图（growth 传百分数数值：20% 写 20.0；缺失点用 None）
 R.chart_market_size(
     years=["2023", "2024", "2025E"],
     values=[120.5, 186.0, 268.4],
@@ -57,84 +88,139 @@ R.chart_market_size(
     save_path="fig1.png", unit="亿元",
 )
 
-# 2) 拼一页 Word
+# 2) 组装 Word 报告
 from docx import Document
 doc = Document()
 R.add_heading(doc, "一、行业概况", level=1)
 R.add_para(doc, "结论先行：……")
 R.add_chart(doc, "fig1.png", "图1 市场规模与增速", "来源：XX 协会 2025")
+R.add_table(doc, ["指标", "数值"], [["市场规模", "268 亿元"]], widths=[6, 4])
+
+# 3) 交付前跑质量闸门
+issues = R.validate_docx(doc)
 doc.save("report.docx")
 ```
 
-## 📈 图表函数
+## 安装到你的 Agent
+
+本仓库遵循 [Agent Skills 开放规范](https://agentskills.io/specification)，目录名与 `name` 字段一致，可直接被支持该规范的 Agent 加载。
+
+**Claude Code / 通用 Agent Skills 客户端**
+
+```bash
+# 项目级
+cp -r industry-research-deep-dive .claude/skills/
+
+# 用户级（全局可用）
+cp -r industry-research-deep-dive ~/.claude/skills/
+```
+
+**Codex / Cursor**
+
+```bash
+cp -r industry-research-deep-dive .agents/skills/    # Codex
+cp -r industry-research-deep-dive .cursor/skills/    # Cursor
+```
+
+安装后，直接描述任务即可触发，例如：
+
+> 用 industry-research-deep-dive 做一次"二手医疗设备翻新"赛道的进入可行性判断，输出紧凑版。
+
+> 帮我评估要不要进入预制菜 B 端供应链，按深度决策版出报告，图表用勃艮第红。
+
+## API 速览
+
+### 图表函数（输出 PNG）
+
+| 函数 | 用途 | 关键约束 |
+|---|---|---|
+| `chart_market_size` | 规模柱 + 增速折线双轴 | `growth` 传百分数数值；缺失用 `None` |
+| `chart_market_share` | 份额环形图 | 合计偏离 100% 会告警 |
+| `chart_five_forces` | 五力雷达 | 评分须在 1–5 |
+| `chart_value_chain` | 产业链 / 利润池水平条 | 未知毛利率填 `None` |
+| `chart_stacked_trend` | 堆叠柱 | 绝对量需显式指定 `ylabel` |
+| `chart_price_trend` | 多序列折线 | 系列数超 4 自动循环配色 |
+| `chart_cost_decline` | 成本半对数曲线 | `cost` 必须全为正 |
+| `chart_bcg_matrix` | BCG 四象限气泡 | `x∈[0,1]`、`y∈[0,100]`、`label` 必填 |
+
+### Word 排版与校验
 
 | 函数 | 用途 |
 |---|---|
-| `chart_market_size` | 规模柱 + 增速折线双轴 |
-| `chart_market_share` | 份额环形图 |
-| `chart_five_forces` | 五力雷达（1–5 分） |
-| `chart_value_chain` | 产业链环节 / 利润池水平条 |
-| `chart_stacked_trend` | 堆叠柱（份额或绝对量） |
-| `chart_price_trend` | 多序列折线 |
-| `chart_cost_decline` | 成本半对数下降曲线（cost 须全正） |
-| `chart_bcg_matrix` | BCG 四象限气泡 |
-
-## 📝 Word 排版与校验函数
-
-| 函数 | 用途 |
-|---|---|
-| `add_heading` | 分级标题（1 / 2 / 3） |
-| `add_para` | 正文段落（首行缩进按字符单位） |
+| `add_heading` | 分级标题（level 1/2/3，勃艮第红 16pt） |
+| `add_para` | 正文段落，首行缩进按字符单位（非固定厘米） |
 | `add_bullet` | 项目符号条目 |
-| `add_table` | 表头底纹、跨页重复表头、行不拆分 |
-| `add_chart` | 居中插图 + 图题 + 来源行 |
+| `add_table` | 表头底纹白字、跨页重复表头、行不拆分 |
+| `add_chart` | 居中插图 + 图题 + 自动补"数据来源：" |
 | `add_source` | 单独来源小字行 |
 | `set_cell_bg` | 单元格底色 |
-| `configure_palette` | 一键切换主配色 |
-| `validate_docx` | 成稿质量闸门：表头空单元格、列数不齐、图片超宽、标题越界等中文拦截 |
+| `configure_palette` | 一键切换主配色（品牌化场景） |
+| `validate_docx` | 成稿质量闸门，返回 issues 列表 |
 
-## 📁 目录结构
+## 目录结构
 
 ```
 industry-research-deep-dive/
-├── SKILL.md                      # 主方法论：三档输出、决策闸门、反幻觉规则、信源过滤
-├── README.md
-├── references/                   # 方法参考册（按需分层加载）
-│   ├── data-sources.md           # 信源三层过滤与检索路径
-│   ├── framework.md              # PESTEL / 五力 / SWOT / BCG 等决策框架
-│   ├── indicators.md             # 分行业指标预警线库
-│   ├── report-outline.md         # 三档报告骨架
+├── SKILL.md                      # 主方法论（1038 行）：三档路由、决策闸门、反幻觉规则
+├── README.md                     # 本文件
+├── CONTRIBUTING.md               # 贡献指南
+├── LICENSE                       # MIT
+├── references/                   # 方法参考册，按需分层加载以控制 token
+│   ├── framework.md              # PESTEL / 五力 / SWOT / BCG / Fermi 估算及适用边界
+│   ├── report-outline.md         # 三档报告骨架与附录规范
 │   ├── financial-model.md        # 单位经济 / 三表 / 估值口径
+│   ├── indicators.md             # 分行业指标预警线库
+│   ├── data-sources.md           # 信源三层过滤与六轮检索路径
+│   ├── extended-weapons.md       # 扩展武器：融资条款、组织、风险工程等
 │   ├── script-api.md             # 脚本函数签名速查
-│   ├── examples.md               # 示例与数据形状约定
-│   └── extended-weapons.md       # 扩展决策武器（融资、组织、风险工程等）
+│   └── examples.md               # 数据形状约定与示例
 └── scripts/
-    ├── generate_report_template.py  # 8 个图表函数 + Word 排版 / 校验函数
+    ├── generate_report_template.py  # 17 个公开函数，全部带中文入参校验
     ├── requirements.txt
     └── skill_examples/            # 8 张示例图
 ```
 
-## ⚙️ 依赖说明
+## 适用场景
 
-- 仅出图表 PNG：`matplotlib`、`numpy` 即可；
-- 生成 / 排版 Word：额外需要 `python-docx`（未安装时调用 Word 函数会给出中文提示，图表函数不受影响）。
+- 创业方向 / 业务线可行性：值不值得做、能不能进
+- 赛道筛选与进入路径：多条候选路径打分排序、淘汰项说明
+- 产业链、竞品与供需格局摸底
+- 单位经济测算、12 周路线图与止损线设定
+- 需要落到"做什么、不做什么、何时收手"的决策型报告
 
-## 🧠 方法论
+行业无关：半导体、AI、新能源、医药、消费、文旅、高端制造、服务业均可套用。
 
-调研框架、决策闸门、信源分级与反幻觉规则见 [`SKILL.md`](SKILL.md)；各专题方法册见 `references/`。脚本负责框架、出图与排版，事实判断仍需结合实时核实的数据。
+## 设计取舍
 
-## 📄 License
+- **为什么主文件有 1000+ 行？** 方法论按"总则 → 分档流程 → 决策武器 → 自检清单"组织，并用分层加载把 56 个弱相关武器块移入 `extended-weapons.md`，主文件只保留主线，避免 token 浪费。
+- **为什么不内置检索？** 检索结果高度依赖工具与时效，把取数交给宿主 Agent、把判断纪律留给 Skill，职责更清晰，也更不容易产生"看似有来源"的幻觉。
+- **为什么强调 `[待核]`？** 单个板块 `[待核]` 占比超过 30% 就退回重搜——宁可承认缺数据，不用模糊词伪装成已核实。
 
-本项目基于 [MIT License](LICENSE) 开源。
+## Contributing
 
-## 🤝 Contributing
+Issue 与 PR 均欢迎，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。特别欢迎：补充行业指标库、新增图表类型、框架适用边界案例、真实使用示例。
 
-Issues 与 PRs 欢迎：补充行业指标库、图表样式、框架案例或使用示例都可以。提交前请确保 `scripts/` 下脚本可正常导入、示例图可复现。
+## English
 
-## ⚠️ 免责
+**Industry Research Deep Dive** is a decision-oriented industry research skill following the [Agent Skills open specification](https://agentskills.io/specification). It ships a `SKILL.md` methodology (three output tiers: scan / deep-dive / compact feasibility), 8 reference manuals, and 17 Python helpers for 8 chart types plus Word assembly with Chinese-native validation. Note: it does **not** browse the web or fetch data itself — facts must be verified by the caller and filled in.
 
-本仓库为方法论与工具库，输出的判断与数字不构成投资、经营或法律建议；具体决策须结合实时核实的数据与合规要求。
+```bash
+pip install -r scripts/requirements.txt
+python scripts/generate_report_template.py   # regenerate 8 sample charts
+```
+
+## License
+
+[MIT](LICENSE) © 2026 ccjjqq1211
+
+## Disclaimer
+
+本仓库提供方法论与工具，输出的判断与数字不构成投资、经营或法律建议；请结合实时核实的数据与合规要求使用。
 
 ---
 
-如果这个项目对你做行业判断有帮助，欢迎 **Star** 收藏 🌟
+<div align="center">
+
+如果这个 Skill 对你的行业判断有帮助，欢迎 **Star** ⭐ 让更多人看到
+
+</div>
