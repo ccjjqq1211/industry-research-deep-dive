@@ -11,7 +11,9 @@
 
 **一个 SKILL.md · 8 册方法参考 · 17 个出图与排版函数 · 中文零乱码**
 
-[30 秒看产出](#-30-秒看真实产出) · [快速上手](#-快速上手) · [安装到 Agent](#-安装到你的-agent) · [English](#-english)
+[30 秒看产出](#-30-秒看真实产出) · [它如何改变结论](#-它如何改变一个结论) · [快速上手](#-快速上手) · [安装到 Agent](#-安装到你的-agent) · [English](#-english)
+
+<img src="docs/social-preview.png" alt="Industry Research Deep Dive" width="100%">
 
 </div>
 
@@ -20,10 +22,6 @@
 ## 30 秒看真实产出
 
 不想读文档？直接看它跑出来的是什么。下面这份 7 页 Word 报告，由一条命令从公开数据生成：**8 张图表 + 分章正文 + 数据表 + 来源标注，全部自动排版**。
-
-<p align="center">
-  <img src="docs/social-preview.png" alt="Industry Research Deep Dive" width="100%">
-</p>
 
 ```bash
 git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
@@ -34,13 +32,33 @@ python examples/end_to_end_demo.py
 # → 生成 8 张图表 + examples/示例报告_新能源汽车.docx（7 页，闸门 0 问题）
 ```
 
-报告长这样：
-
-| 市场总量与增速 | 五力与产业链 | 成本曲线与赛道定位 |
+| 市场总量与增速 | 产业链利润分布 | 赛道定位 |
 | :---: | :---: | :---: |
 | ![](examples/fig1_market_size.png) | ![](examples/fig4_value_chain.png) | ![](examples/fig8_bcg.png) |
 
 > 示例数据来自中国汽车工业协会公开口径，仅用于演示产出形态；正式报告须替换为你自己核实的数据。
+
+---
+
+## 它如何改变一个结论
+
+同样问"要不要进入某个行业"，普通输出与本 Skill 的输出差别在这里：
+
+| 维度 | 常见输出 | 本 Skill 要求 |
+|---|---|---|
+| **判决** | "机遇与挑战并存，建议谨慎乐观" | `CONDITIONAL GO`，并写明解除条件与截止日期 |
+| **数据** | "市场规模约数千亿" | 机构 + 文件 + 时间 + 定位，缺一项标 `[待核]` |
+| **路径** | 分析完行业就结束 | 候选路径六维打分，给出推荐项与淘汰项及理由 |
+| **止损** | 无 | Kill Criteria 相对 baseline 设定，含成本上限与触发动作 |
+| **证据等级** | 不区分 | L1–L4 分级；无付费验证不得给 GO |
+
+一个真实例子：评估"二手医疗设备翻新"时，AI 很容易给出"市场空间大、政策支持、建议进入"。
+
+但按本 Skill 的闸门走一遍，结论会变成：
+
+> **CONDITIONAL GO（信心 35%）**：方向成立，但当前证据仅 L2（见过人咨询、未见付费）。三个硬前置——①确认翻新资质与注册证路径；②拿到 ≥3 家医院的真实采购意向；③锁定一台可翻新样机与工程师资源。前置未达成前不投入产线。
+
+差别不在文采，在于**它逼你把"看起来不错"拆成"什么条件下才成立、不成立时怎么退"**。
 
 ---
 
@@ -54,8 +72,6 @@ python examples/end_to_end_demo.py
 | **凭印象编数** | "市场规模约数千亿"——没有机构、没有年份、没有口径 |
 | **只给分析不给判决** | 结论停在"机遇与挑战并存"，没有路径、没有止损线 |
 
-本 Skill 把调研收敛成一个可执行判断：**GO / CONDITIONAL GO / NO-GO**，并强制每个数字可追溯、每条结论带条件、每个项目带止损信号。
-
 > **能力边界（请先读）**：本仓库是**方法论 + 报告骨架 + 图表/排版工具库**，不是一键出稿的调研机器人。它不内置联网检索、不自动取数；市场规模、份额、政策等事实须由使用方（或宿主 Agent 的检索工具）先核实后填入。脚本负责框架、出图与 Word 排版。
 
 ## 核心能力
@@ -67,7 +83,7 @@ python examples/end_to_end_demo.py
 - **8 类图表 + Word 排版**：勃艮第红学术配色，中文自动回退字体，Linux/macOS/Windows 均不出方块。
 - **机器质量闸门**：`validate_docx` 在交付前拦截表头空值、列数不齐、图片超宽、标题越界等问题，全部中文报错。
 
-## 示例图表
+## 八类图表
 
 <table>
 <tr>
@@ -90,12 +106,12 @@ python examples/end_to_end_demo.py
 git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
 cd industry-research-deep-dive
 pip install -r scripts/requirements.txt
-```
 
-**生成全部 8 张示例图**（用于核对环境与字体）：
-```bash
+# 方式一：跑端到端示例，看完整产出（推荐第一次）
+python examples/end_to_end_demo.py
+
+# 方式二：只重新生成 8 张示例图，核对字体与出图
 python scripts/generate_report_template.py
-# 输出到 scripts/skill_examples/
 ```
 
 **在自己的脚本里调用**：
@@ -196,7 +212,11 @@ industry-research-deep-dive/
 │   ├── fig1–fig8 *.png           # 示例产出图表
 │   └── 示例报告_新能源汽车.docx   # 示例产出报告（可直接打开查看效果）
 ├── docs/
-│   └── social-preview.png        # 社交分享预览图（1280×640）
+│   ├── social-preview.png        # 社交分享预览图（1280×640）
+│   └── TOPICS.md                 # 仓库简介与 topics 设置建议
+├── .github/
+│   ├── ISSUE_TEMPLATE/           # Bug / 功能提议模板
+│   └── pull_request_template.md  # PR 模板（含回归清单）
 ├── references/                   # 方法参考册，按需分层加载以控制 token
 │   ├── framework.md              # PESTEL / 五力 / SWOT / BCG / Fermi 估算及适用边界
 │   ├── report-outline.md         # 三档报告骨架与附录规范
@@ -211,6 +231,20 @@ industry-research-deep-dive/
     ├── requirements.txt
     └── skill_examples/            # 8 张示例图
 ```
+
+## 决策闸门速查
+
+装不装都可以先用这张表自查。任何一份行业判断，过不了这五关就别当结论用：
+
+| # | 闸门 | 不合格的表现 | 合格标准 |
+|---|---|---|---|
+| 1 | **证据等级** | 用"行业普遍认为""大家都说"支撑结论 | 明确写出 L1–L4 等级；无付费验证不得给 GO |
+| 2 | **数字可追溯** | "市场规模约千亿" | 机构 + 文件 + 时间 + 定位，四要素齐全，否则标 `[待核]` |
+| 3 | **路径可比较** | 只分析行业，不给候选路径 | ≥2 条候选路径同口径打分，给出淘汰项及理由 |
+| 4 | **经济可复算** | 只说"毛利很高" | 单位经济拆到人/单，三情景列在同一张假设表 |
+| 5 | **止损可执行** | 无止损线，或拍脑袋绝对值 | Kill Criteria 相对 baseline，含成本上限与触发动作 |
+
+**一条硬规则**：单个板块 `[待核]` 占比超过 30%，说明检索深度不够，退回重搜，不能带病交付。
 
 ## 适用场景
 
@@ -234,11 +268,16 @@ Issue 与 PR 均欢迎，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。特别欢�
 
 ## English
 
-**Industry Research Deep Dive** is a decision-oriented industry research skill following the [Agent Skills open specification](https://agentskills.io/specification). It ships a `SKILL.md` methodology (three output tiers: scan / deep-dive / compact feasibility), 8 reference manuals, and 17 Python helpers for 8 chart types plus Word assembly with Chinese-native validation. Note: it does **not** browse the web or fetch data itself — facts must be verified by the caller and filled in.
+**Industry Research Deep Dive** is a decision-oriented industry research skill following the [Agent Skills open specification](https://agentskills.io/specification).
+
+Most AI-generated industry reports fail in the same three ways: they are informative but inconclusive, they invent numbers without a source, and they stop at "opportunities and challenges coexist" without a verdict. This skill forces a different output: a **GO / CONDITIONAL GO / NO-GO** verdict with evidence levels (L1–L4), traceable citations (institution + document + date + locator), scored candidate paths, recomputable unit economics, and kill criteria set against a baseline rather than guesswork.
+
+It ships a `SKILL.md` methodology (three tiers: scan / deep-dive / compact feasibility), 8 reference manuals, and 17 Python helpers covering 8 chart types plus Word assembly with Chinese-native validation. Note: it does **not** browse the web or fetch data itself — facts must be verified by the caller and filled in.
 
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/generate_report_template.py   # regenerate 8 sample charts
+python examples/end_to_end_demo.py          # data → 8 charts → 7-page Word report
+python scripts/generate_report_template.py  # regenerate 8 sample charts
 ```
 
 ## License
