@@ -16,7 +16,7 @@
 
 [30 秒看产出](#-30-秒看真实产出) · [它如何改变结论](#-它如何改变一个结论) · [快速上手](#-快速上手) · [安装到 Agent](#-安装到你的-agent) · [English](README.md)
 
-<img src="docs/social-preview.png" alt="Industry Research Deep Dive" width="100%">
+<img src="docs/social-preview.zh.png" alt="Industry Research Deep Dive" width="100%">
 
 </div>
 
@@ -219,11 +219,12 @@ industry-research-deep-dive/
 ├── LICENSE                       # MIT
 ├── examples/                     # 端到端可运行示例
 │   ├── end_to_end_demo.py        # 数据 → 8 图 → 7 页 Word 报告，一条命令跑通
-│   ├── make_social_preview.py     # 生成社交预览图
+│   ├── make_social_preview.py    # 生成中英文社交预览图
 │   ├── fig1–fig8 *.png           # 示例产出图表
 │   └── 示例报告_新能源汽车.docx   # 示例产出报告（可直接打开查看效果）
 ├── docs/
-│   ├── social-preview.png        # 社交分享预览图（1280×640）
+│   ├── social-preview.png        # 英文社交分享预览图（1280×640）
+│   ├── social-preview.zh.png     # 中文社交分享预览图（1280×640）
 │   ├── report-demo.gif           # 示例报告翻页动图（232KB）
 │   ├── TOPICS.md                 # 仓库简介与 topics 设置建议
 │   ├── promotion-checklist.md    # 发布与分发操作清单

@@ -10,7 +10,7 @@
 |---|---|
 | Description | 见 `docs/TOPICS.md` |
 | Topics | 12 个，见 `docs/TOPICS.md` |
-| Social preview | 上传 `docs/social-preview.png`（1280×640） |
+| Social preview | 上传英文版 `docs/social-preview.png`（1280×640）；中文平台分享配图用 `docs/social-preview.zh.png` |
 
 这一步不做，后面所有分发都会打折——访客点进来看到的是默认灰块和空简介。
 

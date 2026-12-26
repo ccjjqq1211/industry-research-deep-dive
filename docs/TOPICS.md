@@ -35,5 +35,5 @@ chinese
 
 ## Social preview
 
-上传 `docs/social-preview.png`（1280×640，小于 1MB）。
+上传英文版 `docs/social-preview.png`（1280×640，小于 1MB），面向海外访客；中文平台分享配图用 `docs/social-preview.zh.png`。
 路径：仓库 **Settings** → **General** → **Social preview** → **Edit** → 上传。
