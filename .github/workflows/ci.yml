@@ -45,6 +45,9 @@ jobs:
           print(f'OK: {len(fns)} public functions present')
           "
 
+      - name: Guard SKILL.md structure
+        run: python scripts/check_skill_structure.py
+
       - name: Regenerate sample charts
         run: python scripts/generate_report_template.py
 

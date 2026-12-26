@@ -181,11 +181,12 @@ This repository follows the [Agent Skills open specification](https://agentskill
 **Claude Code / generic Agent Skills clients**
 
 ```bash
-# Project-level
-cp -r industry-research-deep-dive .claude/skills/
+# One command, user-level (available in every project)
+git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git ~/.claude/skills/industry-research-deep-dive
 
-# User-level (available everywhere)
-cp -r industry-research-deep-dive ~/.claude/skills/
+# Or clone anywhere first, then copy per project
+git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
+cp -r industry-research-deep-dive .claude/skills/
 ```
 
 **Codex / Cursor**

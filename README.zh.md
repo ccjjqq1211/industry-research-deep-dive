@@ -159,11 +159,12 @@ doc.save("report.docx")
 **Claude Code / 通用 Agent Skills 客户端**
 
 ```bash
-# 项目级
-cp -r industry-research-deep-dive .claude/skills/
+# 一条命令，装到用户级（所有项目可用）
+git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git ~/.claude/skills/industry-research-deep-dive
 
-# 用户级（全局可用）
-cp -r industry-research-deep-dive ~/.claude/skills/
+# 或先克隆到任意位置，再按项目复制
+git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
+cp -r industry-research-deep-dive .claude/skills/
 ```
 
 **Codex / Cursor**

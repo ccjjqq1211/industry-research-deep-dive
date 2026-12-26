@@ -62,7 +62,7 @@ Agent Skills 生态的目录站会抓取符合规范的仓库。确保：
 
 访客会看"这个项目还有人维护吗"。推送后：
 
-- 建一个 `v1.1.0` Release，写清变更点；
+- 建一个 `v1.2.0` Release，写清变更点；
 - 给 2–3 个 Issue 打 `good first issue` 标签；
 - 前两周内对 Issue/PR 保持响应。
 

@@ -14,7 +14,12 @@ python scripts/generate_report_template.py
 
 # 回归 2：端到端示例，确认 8 图 + Word 报告 + 质量闸门全链路正常
 python examples/end_to_end_demo.py
+
+# 回归 3：SKILL.md 结构检查（体积上限、frontmatter、参考册引用不悬空）
+python scripts/check_skill_structure.py
 ```
+
+修改 `SKILL.md` 时请遵守分层原则：主文件只放每次都要执行的流程与判断规则，详细条目放进 `references/` 并在第五节的加载表中登记；`check_skill_structure.py` 会在主文件超过 24,000 字符或引用了不存在的参考册时报错。
 
 要求 Python 3.8+。修改 `scripts/` 下脚本后，请务必执行一次上述回归命令，确认 `scripts/skill_examples/` 下 8 张图全部生成且中文无方块。
 
