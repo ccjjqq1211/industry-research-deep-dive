@@ -253,7 +253,7 @@
 
 **72 API 版本化 breaking 判定**：
 - **拿不准就默认 Breaking**。响应里**新增 enum 值是 Breaking**（客户端 exhaustive switch 会 fall through）；**改分页默认 page_size 是 Breaking**；**收紧输入校验（max length 100→50）是 Breaking**。只有"加可选字段 / 加可选 query 参数 / 加新 endpoint / 放松校验"才是非破坏。
-- **同时在架的 Stable+Deprecated 版本 ≤ 2 个**；发布 v3 时必须在同一公告里给出 v1 的 sunset 日期。
+- **同时在架的 Stable+Deprecated 版本 ≤ 2 个**；发布新版本时必须在同一公告里给出旧版本的 sunset 日期。
 - Deprecation 时间线：T-0 公告 + 封新客户接入 → T-30 天警告 → T-7 天最终警告（**该客户日流量 >100 req 就直接找对方工程负责人**）→ sunset 日返回 `410 Gone` → T+30 天撤路由。
 - SDK 大版本与 API 大版本 1:1 对齐，**SDK EOL 比 API sunset 晚 90 天**。
 
