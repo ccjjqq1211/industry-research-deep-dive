@@ -9,8 +9,11 @@ git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
 cd industry-research-deep-dive
 pip install -r scripts/requirements.txt
 
-# 回归：重新生成 8 张示例图，确认字体与出图正常
+# 回归 1：重新生成 8 张示例图，确认字体与出图正常
 python scripts/generate_report_template.py
+
+# 回归 2：端到端示例，确认 8 图 + Word 报告 + 质量闸门全链路正常
+python examples/end_to_end_demo.py
 ```
 
 要求 Python 3.8+。修改 `scripts/` 下脚本后，请务必执行一次上述回归命令，确认 `scripts/skill_examples/` 下 8 张图全部生成且中文无方块。

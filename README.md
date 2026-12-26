@@ -11,9 +11,36 @@
 
 **一个 SKILL.md · 8 册方法参考 · 17 个出图与排版函数 · 中文零乱码**
 
-[快速上手](#-快速上手) · [示例图表](#-示例图表) · [安装到 Agent](#-安装到你的-agent) · [English](#-english)
+[30 秒看产出](#-30-秒看真实产出) · [快速上手](#-快速上手) · [安装到 Agent](#-安装到你的-agent) · [English](#-english)
 
 </div>
+
+---
+
+## 30 秒看真实产出
+
+不想读文档？直接看它跑出来的是什么。下面这份 7 页 Word 报告，由一条命令从公开数据生成：**8 张图表 + 分章正文 + 数据表 + 来源标注，全部自动排版**。
+
+<p align="center">
+  <img src="docs/social-preview.png" alt="Industry Research Deep Dive" width="100%">
+</p>
+
+```bash
+git clone https://github.com/ccjjqq1211/industry-research-deep-dive.git
+cd industry-research-deep-dive
+pip install -r scripts/requirements.txt
+
+python examples/end_to_end_demo.py
+# → 生成 8 张图表 + examples/示例报告_新能源汽车.docx（7 页，闸门 0 问题）
+```
+
+报告长这样：
+
+| 市场总量与增速 | 五力与产业链 | 成本曲线与赛道定位 |
+| :---: | :---: | :---: |
+| ![](examples/fig1_market_size.png) | ![](examples/fig4_value_chain.png) | ![](examples/fig8_bcg.png) |
+
+> 示例数据来自中国汽车工业协会公开口径，仅用于演示产出形态；正式报告须替换为你自己核实的数据。
 
 ---
 
@@ -66,7 +93,6 @@ pip install -r scripts/requirements.txt
 ```
 
 **生成全部 8 张示例图**（用于核对环境与字体）：
-
 ```bash
 python scripts/generate_report_template.py
 # 输出到 scripts/skill_examples/
@@ -165,6 +191,12 @@ industry-research-deep-dive/
 ├── README.md                     # 本文件
 ├── CONTRIBUTING.md               # 贡献指南
 ├── LICENSE                       # MIT
+├── examples/                     # 端到端可运行示例
+│   ├── end_to_end_demo.py        # 数据 → 8 图 → 7 页 Word 报告，一条命令跑通
+│   ├── fig1–fig8 *.png           # 示例产出图表
+│   └── 示例报告_新能源汽车.docx   # 示例产出报告（可直接打开查看效果）
+├── docs/
+│   └── social-preview.png        # 社交分享预览图（1280×640）
 ├── references/                   # 方法参考册，按需分层加载以控制 token
 │   ├── framework.md              # PESTEL / 五力 / SWOT / BCG / Fermi 估算及适用边界
 │   ├── report-outline.md         # 三档报告骨架与附录规范
