@@ -1,0 +1,12 @@
+# 行业深度研究报告模板脚本依赖
+# 安装：pip install -r scripts/requirements.txt
+#
+# 【可选拆分】
+# - 仅生成图表 PNG（chart_* 八个函数）：安装 matplotlib、numpy 即可；
+# - 生成/排版 Word（add_* 七个函数）：额外需要 python-docx；未安装时调用 Word 函数
+#   会给出中文提示，图表函数不受影响。
+
+# 版本区间：下限保证新特性，上限避开未来大版本破坏性变更
+matplotlib>=3.7,<4.0
+numpy>=1.24,<3.0
+python-docx>=1.1.0,<2.0
