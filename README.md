@@ -32,6 +32,12 @@ python examples/end_to_end_demo.py
 # → 生成 8 张图表 + examples/示例报告_新能源汽车.docx（7 页，闸门 0 问题）
 ```
 
+<p align="center">
+  <img src="docs/report-demo.gif" alt="示例报告翻页预览" width="400">
+  <br>
+  <sub>示例报告共 7 页：8 张图表 + 分章正文 + 数据表 + 来源标注，全部自动排版</sub>
+</p>
+
 | 市场总量与增速 | 产业链利润分布 | 赛道定位 |
 | :---: | :---: | :---: |
 | ![](examples/fig1_market_size.png) | ![](examples/fig4_value_chain.png) | ![](examples/fig8_bcg.png) |
@@ -209,11 +215,15 @@ industry-research-deep-dive/
 ├── LICENSE                       # MIT
 ├── examples/                     # 端到端可运行示例
 │   ├── end_to_end_demo.py        # 数据 → 8 图 → 7 页 Word 报告，一条命令跑通
+│   ├── make_social_preview.py     # 生成社交预览图
 │   ├── fig1–fig8 *.png           # 示例产出图表
 │   └── 示例报告_新能源汽车.docx   # 示例产出报告（可直接打开查看效果）
 ├── docs/
 │   ├── social-preview.png        # 社交分享预览图（1280×640）
-│   └── TOPICS.md                 # 仓库简介与 topics 设置建议
+│   ├── report-demo.gif           # 示例报告翻页动图（232KB）
+│   ├── TOPICS.md                 # 仓库简介与 topics 设置建议
+│   ├── promotion-checklist.md    # 发布与分发操作清单
+│   └── launch-post.md            # 发布文（可直接用于社区投稿）
 ├── .github/
 │   ├── ISSUE_TEMPLATE/           # Bug / 功能提议模板
 │   └── pull_request_template.md  # PR 模板（含回归清单）
