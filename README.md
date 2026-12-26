@@ -178,7 +178,17 @@ doc.save("report.docx")
 
 This repository follows the [Agent Skills open specification](https://agentskills.io/specification). The directory name matches the `name` field, so any compliant Agent can load it directly.
 
-**Claude Code / generic Agent Skills clients**
+**Fastest: one command with the [skills](https://skills.sh) CLI** (Claude Code, Codex, Cursor, Copilot, Gemini CLI, etc.)
+
+```bash
+# Current project
+npx skills add ccjjqq1211/industry-research-deep-dive
+
+# Or user-level, available in every project
+npx skills add ccjjqq1211/industry-research-deep-dive -g
+```
+
+**Claude Code / generic Agent Skills clients (manual)**
 
 ```bash
 # One command, user-level (available in every project)

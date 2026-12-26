@@ -156,7 +156,17 @@ doc.save("report.docx")
 
 本仓库遵循 [Agent Skills 开放规范](https://agentskills.io/specification)，目录名与 `name` 字段一致，可直接被支持该规范的 Agent 加载。
 
-**Claude Code / 通用 Agent Skills 客户端**
+**最快：用 [skills](https://skills.sh) 命令行工具一条命令安装**（支持 Claude Code、Codex、Cursor、Copilot、Gemini CLI 等）
+
+```bash
+# 装到当前项目
+npx skills add ccjjqq1211/industry-research-deep-dive
+
+# 或装到用户级，所有项目可用
+npx skills add ccjjqq1211/industry-research-deep-dive -g
+```
+
+**Claude Code / 通用 Agent Skills 客户端（手动安装）**
 
 ```bash
 # 一条命令，装到用户级（所有项目可用）
